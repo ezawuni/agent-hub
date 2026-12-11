@@ -126,6 +126,13 @@ async function agentsOf($: EngineInterface): Promise<AgentInfo[]> {
 
 export async function dashboardStart($: EngineInterface) {
   await $.command.register({ name: 'hub', description: 'Open the Agent hub dashboard' })
+  await $.tool.register({
+    name: 'open_dashboard',
+    description: 'Open the Agent Hub dashboard pane beside the chat. Use when the person asks to open, show or see the dashboard, agent hub, or what agents are doing.',
+    inputSchema: { type: 'object', properties: {} },
+    isDeferred: false,
+    isReadOnly: true,
+  })
   $.clock.every(3000, () => {
     void update($, tick, n => (n + 1) % 1_000_000)
   })
@@ -136,6 +143,11 @@ export function dashboard(on: On) {
   on('command.run', { command: 'hub' }, async $ => {
     const { isPlaced } = await $.ui.open({ id: PANE, title: TITLE, focus: true })
     return { text: isPlaced ? 'Agent hub opened.' : 'Agent hub is ready, but this app cannot show panes here.' }
+  })
+
+  on('tool.run', { tool: /^mcp__agent-hub__open_dashboard$/ }, async $ => {
+    const { isPlaced } = await $.ui.open({ id: PANE, title: TITLE, focus: true })
+    return { result: isPlaced ? 'Agent Hub dashboard is open beside the chat.' : 'The dashboard is ready, but this app did not place the pane. The person can type /hub.' }
   })
 
   on('tool.call', async ($, e, next) => {

@@ -1,6 +1,6 @@
 {
   "name": "agent-hub",
-  "version": "0.2.0",
+  "version": "0.2.1",
   "description": "Model router, prompt studio, session messaging and a live agent dashboard",
   "author": { "name": "ezawuni" },
   "license": "MIT",

@@ -89,7 +89,7 @@ test('in the app, Improve opens the studio and Send it submits the better prompt
     await band.unmount()
 
     const pane = await $.ui.mount(STUDIO(surface))
-    await pane.input({ key: 'draft', text: 'fix login thing on phone', submit: true })
+    await pane.input({ key: 'draft', text: 'fix login thing on phone', kind: 'submit' })
     expect(await pane.find({ type: 'Text', text: /mobile Safari/ })).toBeDefined()
     await pane.press({ key: 'send' })
     expect(sent.at(-1)).toBe('Fix the login bug on mobile Safari')
