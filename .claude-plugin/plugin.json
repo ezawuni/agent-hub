@@ -1,0 +1,8 @@
+{
+  "name": "agent-hub",
+  "version": "0.2.0",
+  "description": "Model router, prompt studio, session messaging and a live agent dashboard",
+  "author": { "name": "ezawuni" },
+  "license": "MIT",
+  "types": "./types/index.d.ts"
+}
